@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUTSIDE Clothing - Deep Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --------------------------
+        1. الإعدادات الأساسية (Font Base)
+        ----------------------------- */
+        body {
+            font-family: 'Cinzel', serif; 
+            background-color: #0d0d0d;
+            color: #f0f0f0; 
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --------------------------
+        2. الرأس (Header)
+        ----------------------------- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 50px;
+            position: absolute;
+            width: 100%;
+            z-index: 1000;
+        }
+        .logo a { font-size: 0; }
+        .logo img { height: 40px; width: auto; }
+        
+        .nav a {
+            font-family: 'Playfair Display', serif; 
+            color: #cccccc;
+            margin-left: 35px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        .nav a:hover { color: #ffffff; }
+
+        /* --------------------------
+        3. قسم البطل (Hero Section)
+        ----------------------------- */
+        .hero-video {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .hero-video video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: brightness(0.4) contrast(1.2); 
+            opacity: 0.9;
+        }
+        .hero-content {
+            z-index: 1;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+        }
+        .hero-content img {
+            width: 50vw; 
+            max-width: 550px;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2em;
+            margin-bottom: 60px;
+            font-weight: 400;
+            opacity: 0.85;
+            letter-spacing: 2px;
+        }
+        .shop-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            padding: 15px 45px;
+            font-size: 1em;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        .shop-btn:hover {
+            background-color: #ffffff;
+            color: #0d0d0d; 
+            border-color: #0d0d0d;
+        }
+
+        /* --------------------------
+        4. قسم المنتجات (Product Grid) - Minimalist
+        ----------------------------- */
+        .product-grid {
+            padding: 100px 50px;
+            text-align: center;
+            background-color: #1a1a1a;
+        }
+
+        .product-grid h2 {
+            font-size: 3em;
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #e0e0e0;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 منتجات في الصف */
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-item {
+            text-align: left;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .product-item:hover {
+            opacity: 0.8; /* باهت شوية عند التمرير */
+            transform: translateY(-5px); /* حركة بسيطة للفوق */
+        }
+
+        .product-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 15px;
+            filter: saturate(0.9); /* ألوان هادئة */
+        }
+
+        .product-item h3 {
+            font-size: 1.1em;
+            margin: 5px 0;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .product-item p {
+            color: #b0b0b0;
+            font-size: 1em;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --------------------------
+        5. قسم العمق/الفراغ (Void Background)
+        ----------------------------- */
+        .void-background {
+            background-color: #000000;
+            min-height: 60vh; 
+            background-attachment: fixed; 
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            font-size: 2.5em;
+            font-weight: 400;
+            letter-spacing: 3px;
+        }
+
+        /* --------------------------
+        6. الفوتر (Footer)
+        ----------------------------- */
+        .footer {
+            background-color: #000000;
+            padding: 60px 50px;
+            color: #cccccc;
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+            font-family: 'Playfair Display', serif; 
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            text-align: right;
+        }
+
+        .footer-column h4 {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: #cccccc;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #ffffff;
+        }
+        
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #1a1a1a;
+            font-size: 0.8em;
+            color: #666666;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a href="#home">
+                <img src="Untitled Project - T-Shirt.png" alt="OUTSIDE Clothing Logo">
+            </a>
+        </div>
+        <nav class="nav">
+            <a href="#shop">المتجر</a>
+            <a href="#manifesto">البيان</a>
+            <a href="#contact">تواصل</a>
+        </nav>
+    </header>
+
+    <section class="hero-video" id="home">
+        <video autoplay muted loop>
+            <source src="sea_video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <img src="Untitled Project - T-Shirt.png" alt="OUTSIDE Clothing">
+            <p>ارتدي طموحك. غوص في العمق.</p>
+            <a href="#shop" class="shop-btn">استكشف المجموعة</a>
+        </div>
+    </section>
+
+    <section class="manifesto-section" id="manifesto">
+        <h2>MANIFESTO</h2>
+        <div class="manifesto-text">
+            <p>
+                **OUTSIDE** هي رحلة البحث عن العمق في عالم سطحي. كل تصميم هو دعوة للتأمل 
+                وارتداء ملابس لا تتأثر بالزمن. نحن نصنع ما يمثل **الخروج عن المألوف**
+                والالتزام بـ **التميز الفردي**.
+            </p>
+        </div>
+    </section>
+    
+    <div class="void-background">
+        "العمق لا يحتاج إلى ضوء ليكون مرئياً."
+    </div>
+
+    <section class="product-grid" id="shop">
+        <h2>أحدث الإصدارات</h2>
+        <div class="products">
+            <div class="product-item">
+                <img src="product1.jpg" alt="DEEP HOODIE"> 
+                <h3>VOID HOODIE</h3>
+                <p>1250 MAD</p>
+            </div>
+            <div class="product-item">
+                <img src="product2.jpg" alt="OVERSIZE TEE">
+                <h3>ESSENTIAL TEE</h3>
+                <p>600 MAD</p>
+            </div>
+            <div class="product-item">
+                <img src="product3.jpg" alt="CARGO PANTS">
+                <h3>CARGO PANT - SHADOW</h3>
+                <p>999 MAD</p>
+            </div>
+            <div class="product-item">
+                <img src="product4.jpg" alt="JACKET">
+                <h3>THE OUTSIDER JACKET</h3>
+                <p>2800 MAD</p>
+            </div>
+        </div>
+        <a href="#" class="shop-btn" style="margin-top: 50px;">عرض المجموعة بالكامل</a>
+    </section>
+    
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>روابط مهمة</h4>
+                <a href="#shop">تسوق</a>
+                <a href="#manifesto">البيان</a>
+                <a href="#">الاستبدال والاسترجاع</a>
+            </div>
+            <div class="footer-column">
+                <h4>تواصل معنا</h4>
+                <a href="#">Instagram / OUTSIDE_MA</a>
+                <a href="#">Email: contact@outside.com</a>
+                <a href="#">WhatsApp: +212 6XXXXXXXX</a>
+            </div>
+            <div class="footer-column">
+                <h4>قصة OUTSIDE</h4>
+                <p style="font-size: 0.9em; line-height: 1.5; color: #999;">
+                    علامة تجارية مغربية تأسست على مبدأ العمق و التعبير عن الذات.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 OUTSIDE Clothing. كل الحقوق محفوظة.
+        </div>
+    </footer>
+
+</body>
+</html>
